@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Show - <%= movie.title %></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2, h3 {
+      color: #333;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form {
+      display: inline-block;
+      margin-top: 10px;
+    }
+    input[type="number"] {
+      width: 60px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 5px 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .back-link {
+      margin-top: 20px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h2>Book a Show for <%= movie.title %></h2>
+
+  <% theatres.forEach(theatre => { %>
+    <h3><%= theatre.name %> - <%= theatre.location %></h3>
+    <ul>
+      <% shows.filter(show => show.theatre_id === theatre.id).forEach(show => { %>
+        <li>
+          <strong>Date:</strong> <%= new Date(show.show_date).toLocaleDateString() %> |
+          <strong>Time:</strong> <%= show.show_time %> |
+          <strong>Available Seats:</strong> <%= show.available_seats %>
+
+          <form action="/api/bookings" method="POST">
+            <input type="hidden" name="user_id" value="1" />
+            <input type="hidden" name="show_id" value="<%= show.id %>" />
+            <label>Seats:</label>
+            <input type="number" name="seats_booked" min="1" max="<%= show.available_seats %>" required />
+            <label>Price:</label>
+            <input type="number" name="total_price" value="<%= show.price || 250 %>" required />
+            <button type="submit">Book Now</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% }) %>
+
+  <a href="/movies" class="back-link">← Back to Movies</a>
+</body>
+</html>

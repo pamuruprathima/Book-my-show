@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies in City</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+
+  <!-- Header -->
+  <header class="w-full bg-white shadow-md py-4 flex justify-center">
+    <img src="/images/logo/bookmyshow.jpg" alt="Logo" class="h-16">
+  </header>
+
+  <!-- Movies Section -->
+  <section class="w-full max-w-6xl mt-10 px-6">
+    <h1 id="cityTitle" class="text-3xl font-bold text-gray-800 mb-6 text-center"></h1>
+    <div id="moviesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+
+    <p id="noMoviesMessage" class="hidden text-gray-600 text-center mt-10 text-lg">
+      🎬 No movies found for this city.
+    </p>
+  </section>
+
+  <script>
+    // Get city name from query string
+    const params = new URLSearchParams(window.location.search);
+    const city = params.get("city");
+    document.getElementById("cityTitle").innerText = `🎥 Movies in ${city}`;
+
+    async function loadMovies() {
+      try {
+        const res = await fetch(`/api/movies/by-city?city=${encodeURIComponent(city)}`);
+        const data = await res.json();
+
+        if (!data.movies || data.movies.length === 0) {
+          document.getElementById("noMoviesMessage").classList.remove("hidden");
+          return;
+        }
+
+        const grid = document.getElementById("moviesGrid");
+
+        // Loop through movies and create clickable cards
+        data.movies.forEach(movie => {
+          const card = document.createElement("a"); // Make the card clickable
+          card.href = `/movies/page/${movie.id}`;   // Link to movie detail page
+          card.className = "bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition cursor-pointer block";
+
+          card.innerHTML = `
+            <img src="/images/movies/${movie.title.toLowerCase().replace(/\s+/g, '-')}.jpg"
+                 alt="${movie.title}"
+                 class="rounded-lg w-full h-60 object-cover mb-3">
+            <h3 class="text-lg font-semibold text-gray-800">${movie.title}</h3>
+            <p class="text-sm text-gray-500">${movie.genre}</p>
+            <p class="text-sm text-gray-500">${movie.language} • ${movie.duration} mins</p>
+          `;
+
+          grid.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error("Error loading movies:", error);
+        document.getElementById("noMoviesMessage").classList.remove("hidden");
+      }
+    }
+
+    loadMovies();
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Theatre - <%= movie.title %></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2, h3 {
+      color: #333;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    form {
+      display: inline-block;
+      margin-left: 10px;
+    }
+    input[type="number"] {
+      width: 60px;
+    }
+    button {
+      padding: 5px 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .back-link {
+      margin-top: 20px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Select a Theatre for <%= movie.title %></h2>
+
+  <% theatres.forEach(item => { %>
+    <h3><%= item.theatre.name %> - <%= item.theatre.location %></h3>
+    <ul>
+      <% item.shows.forEach(show => { %>
+        <li>
+          <strong>Date:</strong> <%= show.show_date %> |
+          <strong>Time:</strong> <%= show.show_time %> |
+          <strong>Seats:</strong> <%= show.available_seats %>
+
+          <!-- Example button or link -->
+          <form action="/book/select-seats" method="get">
+            <input type="hidden" name="showId" value="<%= show.id %>" />
+            <button type="submit">Select Seats</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% }) %>
+
+  <a class="back-link" href="/">← Back to Home</a>
+
+</body>
+</html>

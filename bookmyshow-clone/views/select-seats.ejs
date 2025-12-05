@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seats - <%= show.theatre ? show.theatre.name : 'Show' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .seat { width:36px; height:36px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:#e5e7eb; user-select:none; }
+    .seat:hover { background:#d1d5db; }
+    .seat.selected { background:#22c55e; color:#fff; }
+    .seat.booked { background:#9ca3af; cursor:not-allowed; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col items-center">
+
+<header class="w-full bg-white shadow-md py-4 flex justify-center">
+  <img src="/images/logo/bookmyshow.jpg" alt="Logo" class="h-16">
+</header>
+
+<main class="w-full max-w-3xl mt-8 px-4">
+  <h1 class="text-2xl font-bold mb-2">
+    <%= show.title %> - <%= show.theatre ? show.theatre.name : '' %>
+  </h1>
+  <p class="text-gray-600 mb-4">
+    <strong>Date:</strong> <%= new Date(show.show_date).toLocaleDateString() %> |
+    <strong>Time:</strong> <%= show.show_time %> |
+    <strong>Price:</strong> ₹<%= show.price %>
+  </p>
+
+  <div class="bg-white p-4 rounded-lg shadow mb-6">
+    <div class="grid grid-cols-10 gap-3">
+      <% seats.forEach(seat => { %>
+        <div class="seat <%= seat.status === 'booked' ? 'booked' : '' %>" data-id="<%= seat.id %>">
+          <%= seat.seat_number %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <form id="bookingForm">
+    <input type="hidden" name="showId" value="<%= show.id %>">
+    <input type="hidden" name="seatIds" id="seatIds">
+    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded mt-4">Confirm Booking</button>
+  </form>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const seats = document.querySelectorAll('.seat');
+  const seatIdsInput = document.getElementById('seatIds');
+  let selected = [];
+
+  seats.forEach(seat => {
+    if(seat.classList.contains('booked')) return;
+
+    seat.addEventListener('click', () => {
+      const id = seat.dataset.id;
+      if(seat.classList.contains('selected')){
+        seat.classList.remove('selected');
+        selected = selected.filter(s => s !== id);
+      } else {
+        seat.classList.add('selected');
+        selected.push(id);
+      }
+      seatIdsInput.value = selected.join(',');
+    });
+  });
+
+  const bookingForm = document.getElementById('bookingForm');
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const showId = document.querySelector('input[name="showId"]').value;
+    const seatIds = seatIdsInput.value;
+
+    if(!seatIds){
+      alert('Please select at least one seat.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ showId, seatIds })
+      });
+
+      // Make sure backend returns JSON
+      const data = await response.json();
+
+      if(data.success){
+        alert('✅ Booking successful! Booking ID: ' + data.booking.id);
+        window.location.href = `/bookings/ticket/${data.booking.id}`;
+      } else {
+        alert('⚠️ Booking failed: ' + (data.message || 'Try again.'));
+      }
+    } catch(err){
+      console.error(err);
+      alert('❌ Something went wrong. Please try again.');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

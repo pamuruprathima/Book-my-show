@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket - Booking <%= booking.id %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex flex-col items-center p-6">
+  <div class="bg-white shadow-lg p-6 rounded w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-4">🎫 Your Movie Ticket</h1>
+    <p><strong>Booking ID:</strong> <%= booking.id %></p>
+    <p><strong>User:</strong> <%= booking.user.name %> (<%= booking.user.email %>)</p>
+    <p><strong>Movie:</strong> <%= booking.show.movie.title %></p>
+    <p><strong>Date:</strong> <%= new Date(booking.show.show_date).toLocaleDateString() %></p>
+    <p><strong>Time:</strong> <%= booking.show.show_time %></p>
+    <p><strong>Seats:</strong> <%= booking.seatIds.join(', ') %></p>
+    <p><strong>Total Amount:</strong> ₹<%= booking.total_amount %></p>
+    <p class="mt-4 text-green-600 font-semibold">Enjoy your movie!</p>
+  </div>
+</body>
+</html>

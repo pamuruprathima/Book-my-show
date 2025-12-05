@@ -1,0 +1,143 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.city-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.search-bar {
+  width: 60%;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.detect-location {
+  padding: 10px 15px;
+  margin-left: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.city-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.city-card {
+  width: 120px;
+  text-align: center;
+}
+
+.city-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.city-card p {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.view-all {
+  display: block;
+  margin-top: 30px;
+  font-weight: bold;
+  color: #e50914;
+  text-decoration: none;
+}
+
+.movie-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.movie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.movie-card {
+  width: 180px;
+  text-align: center;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.movie-card h3 {
+  margin: 10px 0 5px;
+}
+
+.movie-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.back-link {
+  display: block;
+  margin-top: 30px;
+  font-weight: bold;
+  color: #e50914;
+  text-decoration: none;
+}
+
+
+.logo-header {
+  background-image: url('/images/logo/bookmyshow.jpg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 150px;
+  margin-top: 10px;
+}
+
+
+
+.hidden {
+  display: none;
+}
+
+#viewMoreBtn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#viewMoreBtn:hover {
+  background-color: #b20710;
+}
+
+
+
+
+
+
+
+
