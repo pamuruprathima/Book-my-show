@@ -7,8 +7,6 @@ const Seat = require('../models/seat.model');
 const Payment = require('../models/payment.model'); // if you have payment table
 
 
-
-// Create booking
 // Create booking
 exports.createBooking = async (req, res) => {
   try {

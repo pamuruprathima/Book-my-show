@@ -19,7 +19,7 @@ const PaymentPage = () => {
   const [cvv, setCvv] = useState("");
   const [upiId, setUpiId] = useState("");
 
-  // Confirmation modal
+  // conformation popup it will show 
   const [showConfirm, setShowConfirm] = useState(false);
 
   if (!booking) {

@@ -30,7 +30,7 @@ const MovieDetail = () => {
         const movieReviews = reviewsArray.filter(r => r.movie_id === parseInt(movieId, 10));
 
         setAllReviews(movieReviews);
-
+//calculate average rating
         if (movieReviews.length > 0) {
           const avg = movieReviews.reduce((sum, r) => sum + r.rating, 0) / movieReviews.length;
           setRating(parseFloat(avg.toFixed(1)));

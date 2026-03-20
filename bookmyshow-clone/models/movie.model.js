@@ -1,6 +1,5 @@
 const { DataTypes, Model } = require('sequelize');
 const sequelize = require('../config/db.config');
-
 class Movie extends Model {}
 
 Movie.init({

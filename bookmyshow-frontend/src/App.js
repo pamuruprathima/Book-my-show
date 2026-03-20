@@ -12,7 +12,7 @@ import WatchlistPage from "./pages/WatchlistPage";
 import BookingSuccess from "./pages/BookingSuccess"; // import this
 import TicketsPage from "./pages/TicketsPage";
 import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard"; // ✅ Movies admin dashboard
+import AdminDashboard from "./pages/AdminDashboard"; // Movies admin dashboard
 
 function App() {
   return (

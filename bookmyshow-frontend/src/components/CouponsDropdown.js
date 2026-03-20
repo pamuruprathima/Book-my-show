@@ -9,7 +9,7 @@ const CouponsDropdown = ({ totalAmount, onApplyDiscount }) => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/promotions") // fetch all promotions
+      .get("http://localhost:3000/promotions") 
       .then((res) => setPromotions(res.data.data))
       .catch((err) => console.error(err));
   }, []);

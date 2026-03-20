@@ -456,7 +456,7 @@ const MoviesPage = () => {
                         onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
                       >
                         <img
-                          src={`/posters/${movie.title
+                          src={`http://localhost:3000/images/movies/${movie.title
                             .toLowerCase()
                             .replace(/[^a-z0-9]+/g, "-")}.jpg`}
                           alt={movie.title}
@@ -515,7 +515,7 @@ const MoviesPage = () => {
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
                   >
                     <img
-                      src={`/posters/${movie.title
+                      src={`http://localhost:3000/images/movies/${movie.title
                         .toLowerCase()
                         .replace(/[^a-z0-9]+/g, "-")}.jpg`}
                       alt={movie.title}
